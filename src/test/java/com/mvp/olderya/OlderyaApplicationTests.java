@@ -1,4 +1,4 @@
-package com.devscarioca.olderya;
+package com.mvp.olderya;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
