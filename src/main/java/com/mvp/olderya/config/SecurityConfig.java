@@ -23,9 +23,9 @@ package com.mvp.olderya.config;
              .csrf(AbstractHttpConfigurer::disable) // Disable CSRF for development
              .authorizeHttpRequests(auth -> auth
                  .requestMatchers("/h2-console/**").permitAll() // Allow H2 Console
-                 // Permit Swagger only After Login (or permit all if you prefer, but here we protect it)
-                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/webjars/**").authenticated() 
-                 .requestMatchers("/api/auth/**").permitAll() // Allow Auth endpoints
+                  // Swagger is open for MVP demo — restrict after launch
+                  .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/webjars/**").permitAll()
+                  .requestMatchers("/api/auth/**").permitAll() // Allow Auth endpoints (register + login)
                  .anyRequest().authenticated()
              )
              .formLogin(Customizer.withDefaults()) // Enable default login page
